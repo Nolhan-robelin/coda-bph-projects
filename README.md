@@ -56,3 +56,7 @@ il vous pose des questions et vous donne des indices, jamais la solution.
 
 Vous pouvez les modifier, ce sont vos fichiers. Cela ne change rien à la règle du module :
 pas de vibecoding. Le code que vous rendez, vous devez l'avoir écrit et savoir l'expliquer.
+
+## Utilisations IA
+
+J'ai utilisé Gemini pour avoir la page html correspondant à ce que j'avais imagine, la page marchait déja au préalable, il ne manquait que quelque assets html pour pouvoir ressembler à ce que je voulait (components.inc.php très légèrement modifier, artist.php pour du visuel)

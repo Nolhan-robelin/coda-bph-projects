@@ -27,10 +27,11 @@ try {
     handleError("Erreur lors de la récupération des artistes");
 }
 
-$artistList = "";
+$artistList = "<div class='library-grid'>";
 foreach ($artists as $artist) {
     $artistList .= renderArtistCard($artist);
 }
+$artistList .= "</div>";
 
 $html =<<<HTML
 <div class="container mt-2">
@@ -47,5 +48,6 @@ HTML;
 echo new HTMLPage("Lowify - Artistes")
     ->setupBootstrap()
     ->setupNavigationTransition()
+    ->addStylesheet("/style.css")
     ->addContent($html)    
     ->render();

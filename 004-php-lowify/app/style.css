@@ -1,0 +1,486 @@
+/* =========================================================
+   Lowify — style.css complet (Turquoise / Orange)
+   ========================================================= */
+:root {
+    --bg-outer: #05080b;
+    --bg-panel: #0e1318;
+    --bg-elevated: #151c24;
+    --bg-hover: #1e2833;
+    --cyan: #00d4b8;
+    --orange: #ff7a1a;
+    --text: #ffffff;
+    --muted: #a6b3c2;
+    --border: rgba(255, 255, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg-panel) !important;
+    color: var(--text) !important;
+    font-family: "Circular", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   artist.php — Header (cover nette en fond + infos visibles)
+   ========================================================= */
+body > header {
+    position: relative;
+    width: 100%;
+    min-height: 350px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--bg-outer);
+    border-bottom: 1px solid rgba(0, 212, 184, 0.22);
+}
+
+body > header img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    filter: none;
+    z-index: 0;
+    pointer-events: none;
+}
+
+body > header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 122, 26, 0.22), transparent 45%),
+        linear-gradient(
+            180deg,
+            rgba(5, 8, 11, 0.14) 0%,
+            rgba(5, 8, 11, 0.55) 52%,
+            rgba(14, 19, 24, 0.96) 100%
+        );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Conteneur interne de renderArtistHeader() */
+body > header > div {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Nom de l'artiste */
+body > header > div > div:nth-of-type(1) {
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    color: var(--text);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+
+/* Bio + badge turquoise */
+body > header > div > div:nth-of-type(2) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 72ch;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+body > header > div > div:nth-of-type(2)::before {
+    content: "✓";
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), #00a3ff);
+    color: #05080b;
+    font-size: 0.72rem;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+/* Auditeurs mensuels */
+body > header > div > div:nth-of-type(3) {
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(5, 8, 11, 0.72);
+    border: 1px solid rgba(255, 122, 26, 0.5);
+    color: #ffd3b3;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   artist.php — Actions + Populaires
+   ========================================================= */
+.popular-section {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 14px 12px;
+}
+
+.action-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.btn-play {
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--orange));
+    color: #05080b;
+    font-size: 1.15rem;
+    padding-left: 3px;
+    cursor: pointer;
+}
+
+.btn-follow {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.popular-section h2 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.songs-list {
+    display: flex;
+    flex-direction: column;
+    counter-reset: track;
+}
+
+.song-row {
+    counter-increment: track;
+    display: grid;
+    grid-template-columns: 28px 44px minmax(0, 1.5fr) 90px 60px;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.song-row::before {
+    content: counter(track);
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.song-row:hover {
+    background: rgba(0, 212, 184, 0.08);
+}
+
+.song-row img {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.song-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.song-meta span:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-meta span:last-child {
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.song-note {
+    color: var(--orange);
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.song-duration {
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   artist.php — Grille albums
+   ========================================================= */
+.library-grid {
+    max-width: 1240px;
+    margin: 28px auto 56px;
+    padding: 0 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 20px;
+}
+
+.spotify-card {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 14px;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.spotify-card:hover {
+    background: var(--bg-hover);
+    border-color: rgba(255, 122, 26, 0.45);
+    transform: translateY(-4px);
+}
+
+.spotify-card .cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.spotify-card .title {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.spotify-card .date {
+    margin-top: 4px;
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+/* =========================================================
+   artists.php — Version plus claire (Turquoise / Orange)
+   ========================================================= */
+body:has(.container ul .library-grid) {
+    background:
+        radial-gradient(ellipse 85% 48% at 18% -8%, rgba(0, 224, 198, 0.34), transparent 62%),
+        radial-gradient(circle at 88% 14%, rgba(255, 138, 43, 0.3), transparent 48%),
+        linear-gradient(180deg, #24323d 0%, #1c2630 55%, #182028 100%) !important;
+    background-attachment: fixed !important;
+    color: #f4f8fb !important;
+}
+
+body:has(.container ul .library-grid) .container {
+    max-width: 1240px;
+    padding: 40px 24px 64px;
+}
+
+body:has(.container ul .library-grid) .container h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 36px;
+}
+
+body:has(.container ul .library-grid) .container h1::after {
+    content: "Découvre les profils, leurs meilleurs titres et leur univers";
+    display: block;
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #c5d3df;
+}
+
+body:has(.container ul .library-grid) .container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body:has(.container ul .library-grid) .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 24px;
+    padding: 0;
+    margin: 0;
+}
+
+body:has(.container ul .library-grid) .artist-card {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+}
+
+body:has(.container ul .library-grid) .artist-card:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(0, 224, 198, 0.7);
+    box-shadow: 0 20px 36px rgba(0, 0, 0, 0.35), 0 0 26px rgba(255, 138, 43, 0.22);
+}
+
+body:has(.container ul .library-grid) .artist-card .cover {
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+body:has(.container ul .library-grid) .artist-card::after {
+    content: "▶";
+    position: absolute;
+    right: 20px;
+    bottom: 66px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--orange), #ff9e3d);
+    color: #05080b;
+    display: grid;
+    place-items: center;
+    padding-left: 3px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+body:has(.container ul .library-grid) .artist-card:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body:has(.container ul .library-grid) .artist-card .title::after {
+    content: "Artiste";
+    display: block;
+    margin-top: 3px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #5ef2dc;
+}
+
+@media (max-width: 720px) {
+    body > header {
+        min-height: 270px;
+    }
+
+    body > header > div {
+        padding: 20px;
+    }
+
+    .song-row {
+        grid-template-columns: 24px 40px minmax(0, 1fr) auto;
+    }
+
+    .song-note {
+        display: none;
+    }
+}
+
+body > header {
+    position: relative !important;
+    isolation: isolate;
+    min-height: 350px !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    overflow: hidden !important;
+    background: #05080b !important;
+}
+
+body > header > div:first-child {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    min-height: 350px;
+    padding: 32px 36px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+}
+
+body > header img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 22% !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
+
+body > header > div:first-child::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 122, 26, 0.24), transparent 45%),
+        linear-gradient(
+            180deg,
+            rgba(5, 8, 11, 0.14) 0%,
+            rgba(5, 8, 11, 0.58) 52%,
+            rgba(14, 19, 24, 0.96) 100%
+        ) !important;
+}
+
+body > header > div:first-child > div {
+    position: relative !important;
+    z-index: 3 !important;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: #ffffff !important;
+}
+
+header:has(img) img,
+body > header img {
+    image-rendering: auto !important;
+    backface-visibility: hidden;
+    transform: translateZ(0) scale(1.01);
+    filter: contrast(1.02) saturate(1.03) !important;
+}
+
+body > header img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 22% !important;
+    transform: none !important;
+    filter: none !important;
+    image-rendering: auto !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+}
